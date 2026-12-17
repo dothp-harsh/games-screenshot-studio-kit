@@ -1,0 +1,8 @@
+{
+  "actions": [
+    { "type": "click", "selector": "[data-testid='start-game']", "afterMs": 500 },
+    { "type": "waitForSelector", "selector": "canvas", "state": "visible" },
+    { "type": "wait", "ms": 900 },
+    { "type": "press", "selector": "body", "key": "ArrowRight", "afterMs": 400 }
+  ]
+}

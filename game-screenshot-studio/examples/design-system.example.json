@@ -1,0 +1,24 @@
+{
+  "gameTitle": "Replace with the actual game title",
+  "tone": ["minimal", "playful", "arcade"],
+  "palette": {
+    "background": "#111722",
+    "surface": "#1B2635",
+    "accent": "#A7D8C5",
+    "text": "#F4F5F6",
+    "muted": "#C0C8D2"
+  },
+  "typography": {
+    "family": "Arial, Helvetica, sans-serif",
+    "source": "Replace with the actual UI font discovered in the project"
+  },
+  "geometry": {
+    "cornerRadius": 22,
+    "borderWidth": 2,
+    "spacingUnit": 8
+  },
+  "motifs": [
+    "Only list recurring visual motifs that are actually present in the game"
+  ],
+  "notes": "Example values only. Replace them with sampled or source-defined values from the actual game."
+}

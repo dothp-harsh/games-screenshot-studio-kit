@@ -1,0 +1,41 @@
+{
+  "source": "../../raw/desktop/gameplay-feature.png",
+  "output": "../set-01/feature-gameplay.png",
+  "layout": "hero-left",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "background": "#111722",
+    "secondary": "#1B2635",
+    "accent": "#A7D8C5",
+    "text": "#F4F5F6",
+    "muted": "#C0C8D2"
+  },
+  "content": {
+    "eyebrow": "GAME FEATURE",
+    "title": "A clear, accurate headline",
+    "subtitle": "One short supporting line that describes something the game really does.",
+    "badge": "REAL GAMEPLAY"
+  },
+  "typography": {
+    "family": "Arial, Helvetica, sans-serif",
+    "titleSize": 76,
+    "bodySize": 30,
+    "eyebrowSize": 18,
+    "titleWeight": 760
+  },
+  "frame": {
+    "radius": 24,
+    "strokeWidth": 2,
+    "stroke": "#FFFFFF",
+    "strokeOpacity": 0.18,
+    "fill": "#0D1118",
+    "inset": 0
+  },
+  "decoration": {
+    "orb": true,
+    "ring": true,
+    "accentLine": true,
+    "dotGrid": false
+  }
+}
