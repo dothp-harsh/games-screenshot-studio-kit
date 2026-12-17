@@ -5,13 +5,34 @@ A reusable OpenCode skill kit for capturing genuine HTML5 game screenshots and t
 ## What is included
 
 - `game-screenshot-studio/SKILL.md` — main OpenCode skill and end-to-end workflow.
-- `game-screenshot-studio/references/` — capture workflow, design rubric, composition guidance, report template, and current Playwright MCP config snippet.
+- `game-screenshot-studio/references/` — capture workflow, design rubric, composition guidance, report template, OpenCode integration notes, and current Playwright MCP config snippet.
 - `game-screenshot-studio/tools/capture.mjs` — direct Playwright capture helper with safe, declarative action plans.
 - `game-screenshot-studio/tools/compose.mjs` — deterministic PNG composition renderer using Sharp + SVG.
 - `game-screenshot-studio/tools/contact-sheet.mjs` — review multiple images side by side.
 - `game-screenshot-studio/tools/inspect.mjs` — inspect dimensions, formats, alpha, and file size.
 - `game-screenshot-studio/examples/` — example design-system, capture action, and composition JSON files.
+- `commands/game-screenshot.md` — the `/game-screenshot` slash command installed alongside the skill.
 - `Install-GameScreenshotStudio.ps1` and `install.sh` — project or global skill installers.
+
+## Install from GitHub with a prompt
+
+The repo is public at `https://github.com/dothp-harsh/games-screenshot-studio-kit`. Paste this into OpenCode and let the AI do the install:
+
+```text
+Install the Game Screenshot Studio skill from https://github.com/dothp-harsh/games-screenshot-studio-kit
+into this project: clone or download the repo, run its installer for this project, install the
+helper tools and Chromium, configure the Playwright MCP server, then confirm the
+game-screenshot-studio skill and /game-screenshot command are available.
+```
+
+The AI can run the equivalent commands itself:
+
+```bash
+git clone https://github.com/dothp-harsh/games-screenshot-studio-kit /tmp/games-screenshot-studio-kit
+/tmp/games-screenshot-studio-kit/install.sh --project "$PWD" --install-tools --install-browser --add-playwright-mcp
+```
+
+Omit `--install-tools --install-browser` if you only want the skill, or add `--link` for a zero-copy install that tracks the repo (see below).
 
 ## Fast install — Windows PowerShell
 
@@ -41,6 +62,18 @@ Install local helper dependencies and the Chromium browser as well:
 
 For an existing skill folder, use `-Force`; the installer moves the old folder to a timestamped backup before replacing it.
 
+Use `-Link` for a zero-copy install: instead of copying, the installer registers this repository as a skill source in the `skills` config array, so kit updates apply after `/reload` without reinstalling:
+
+```powershell
+.\Install-GameScreenshotStudio.ps1 -Scope Project -Link
+```
+
+Instead of letting the installer edit config, you can add the MCP server with the OpenCode CLI (recommended; it preserves unrelated settings):
+
+```powershell
+opencode mcp add playwright -- npx -y @playwright/mcp@latest
+```
+
 ## Fast install — macOS / Linux
 
 ```bash
@@ -59,14 +92,27 @@ Install tools/browser and configure Playwright MCP when possible:
 ./install.sh --project --install-tools --install-browser --add-playwright-mcp
 ```
 
+Zero-copy install that tracks this repo (updates apply after `/reload`):
+
+```bash
+./install.sh --project --link
+```
+
+Or add the MCP server with the OpenCode CLI instead of letting the installer edit config:
+
+```bash
+opencode mcp add playwright -- npx -y @playwright/mcp@latest
+```
+
 ## First use in OpenCode
 
-1. Restart/reload OpenCode.
+1. Save any config changes or run `/reload` — skills, commands, and MCP servers hot-reload; no restart needed.
 2. If Playwright MCP was configured, run `/mcps` and verify the `playwright` server is connected.
-3. In a game project, ask:
+3. In a game project, run the command:
 
-   `@game-screenshot-studio inspect this game, identify its visual identity and mechanics, and prepare a genuine gameplay screenshot plan. Do not change the game.`
+   `/game-screenshot inspect this game, identify its visual identity and mechanics, and prepare a genuine gameplay screenshot plan. Do not change the game.`
 
+   Or mention the skill directly: `@game-screenshot-studio inspect this game and prepare a capture plan.`
 4. After capture planning, ask it to explore the real game, capture a shortlist, curate the strongest frames, then design the promotional set.
 5. Ask for raw gameplay captures and designed promotional graphics as separate deliverables.
 
@@ -131,9 +177,10 @@ Each image is driven by an editable JSON spec. The renderer also exports an edit
 
 ## OpenCode / Playwright references
 
-The kit follows the current OpenCode v2 skill layout and MCP server configuration:
+The kit follows the current OpenCode v2 skill layout and MCP server configuration. See `game-screenshot-studio/references/opencode-integration.md` for how discovery, loading, the `/game-screenshot` command, permissions, and Code Mode tool naming work:
 
 - OpenCode skills: https://opencode.ai/docs/skills
+- OpenCode commands: https://opencode.ai/docs/commands
 - OpenCode MCP servers: https://opencode.ai/docs/mcp-servers/
 - Playwright MCP setup: https://playwright.dev/docs/getting-started-mcp
 - Playwright MCP screenshot tool: https://playwright.dev/mcp/tools/screenshots

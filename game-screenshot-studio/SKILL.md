@@ -1,11 +1,11 @@
 ---
 name: Game Screenshot Studio
-description: Explore HTML5 games, capture genuine gameplay, art-direct polished game-specific promotional screenshots, and render editable deterministic compositions without AI image generation.
+description: Explore HTML5 games, capture genuine gameplay, and art-direct promotional screenshots, store graphics, Steam capsules, thumbnails, banners, and screenshot sets with deterministic compositions and no AI image generation.
 ---
 
 # Game Screenshot Studio
 
-Use this skill when asked to capture, curate, design, or prepare screenshots, promotional screenshot sets, store graphics, thumbnails, or banners for a game project.
+Use this skill when asked to capture, curate, design, or prepare screenshots, promotional screenshot sets, store graphics, thumbnails, banners, or capsule art for a game project. Skill ID: `game-screenshot-studio` (load it with the `skill` tool or mention `@game-screenshot-studio`; the `/game-screenshot` command runs the same workflow).
 
 ## Non-negotiable principles
 
@@ -27,9 +27,9 @@ This skill ships with local helpers in `tools/` relative to this file:
 - `inspect.mjs` — validates image dimensions and reports metadata.
 - `package.json` — local tool dependencies.
 
-Read `references/workflow.md`, `references/design-rubric.md`, and `references/composition-patterns.md` before doing a full production run. Example JSON files are in `examples/`.
+Read `references/workflow.md`, `references/design-rubric.md`, and `references/composition-patterns.md` before doing a full production run. Example JSON files are in `examples/`. `references/opencode-integration.md` documents how this skill, its command, and its MCP config plug into OpenCode (discovery, loading, permissions, Code Mode tool naming).
 
-The primary browser integration is Playwright MCP. If connected, use its normal navigation, snapshot, click, keyboard, mouse, wait, and screenshot tools. Do not assume exact tool names from memory: inspect the tools exposed by the connected server. For complex game interactions, prefer normal Playwright MCP actions that can be observed and verified. Use direct CLI capture only when helpful or when MCP is unavailable.
+The primary browser integration is Playwright MCP. Verify it is connected with `/mcps`. If connected, use its normal navigation, snapshot, click, keyboard, mouse, wait, and screenshot tools. Do not assume exact tool names from memory: inspect the tools exposed by the connected server. Under OpenCode's default Code Mode the tools are grouped under `tools.playwright.*` inside `execute`; they appear as native tools only when the server sets `"codemode": false`. For complex game interactions, prefer normal Playwright MCP actions that can be observed and verified. Use direct CLI capture only when helpful or when MCP is unavailable.
 
 ## Workflow
 
